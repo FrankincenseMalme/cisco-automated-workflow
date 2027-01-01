@@ -1,0 +1,306 @@
+{
+  "entities": {
+    "WorkspaceMeta": {
+      "title": "WorkspaceMeta",
+      "description": "Tracks one-time Firestore workspace seeding state per signed-in user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "seeded": { "type": "boolean" },
+        "seededAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "seeded", "seededAt"]
+    },
+    "BrandProfile": {
+      "title": "BrandProfile",
+      "description": "Locked brand palette, typography, handles, bumper references, and voice settings (no base64 blobs).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "brandName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "tagline": { "type": "string", "maxLength": 240 },
+        "primaryColor": { "type": "string", "minLength": 4, "maxLength": 9, "pattern": "^#[0-9a-fA-F]{3,8}$" },
+        "secondaryColor": { "type": "string", "minLength": 4, "maxLength": 9, "pattern": "^#[0-9a-fA-F]{3,8}$" },
+        "accentColor": { "type": "string", "minLength": 4, "maxLength": 9, "pattern": "^#[0-9a-fA-F]{3,8}$" },
+        "headingFont": { "type": "string", "maxLength": 80 },
+        "bodyFont": { "type": "string", "maxLength": 80 },
+        "logoFilename": { "type": "string", "maxLength": 180 },
+        "logoVariant": { "type": "string", "maxLength": 40 },
+        "socialHandle": { "type": "string", "maxLength": 80 },
+        "pinnedBioUrl": { "type": "string", "maxLength": 500 },
+        "telegramOnboardingUrl": { "type": "string", "maxLength": 500 },
+        "introBumperFile": { "type": "string", "maxLength": 240 },
+        "outroBumperFile": { "type": "string", "maxLength": 240 },
+        "ttsVoice": { "type": "string", "maxLength": 80 },
+        "contactEmail": { "type": "string", "maxLength": 180 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "brandName",
+        "tagline",
+        "primaryColor",
+        "secondaryColor",
+        "accentColor",
+        "headingFont",
+        "bodyFont",
+        "logoFilename",
+        "logoVariant",
+        "socialHandle",
+        "pinnedBioUrl",
+        "telegramOnboardingUrl",
+        "introBumperFile",
+        "outroBumperFile",
+        "ttsVoice",
+        "contactEmail",
+        "updatedAt"
+      ]
+    },
+    "AiSettings": {
+      "title": "AiSettings",
+      "description": "Active autopilot and Gemini guardrail settings.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "presetId": { "type": "string", "enum": ["ultra_lean", "balanced_growth", "executive_b2b"] },
+        "thinkingLevel": { "type": "string", "enum": ["minimal", "low", "medium"] },
+        "defaultTone": { "type": "string", "maxLength": 240 },
+        "regionContext": { "type": "string", "maxLength": 240 },
+        "strictFactLock": { "type": "boolean" },
+        "enforceXLinkFree": { "type": "boolean" },
+        "maxFactGateRetries": { "type": "number" },
+        "dailyPostCap": { "type": "number" },
+        "postingTimesWat": { "type": "string", "maxLength": 120 },
+        "dmReplyDelaySeconds": { "type": "number" },
+        "includeHashtagsCount": { "type": "number" },
+        "autoIncludeDmCta": { "type": "boolean" },
+        "customBrandGuardrail": { "type": "string", "maxLength": 600 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "presetId",
+        "thinkingLevel",
+        "defaultTone",
+        "regionContext",
+        "strictFactLock",
+        "enforceXLinkFree",
+        "maxFactGateRetries",
+        "dailyPostCap",
+        "postingTimesWat",
+        "dmReplyDelaySeconds",
+        "includeHashtagsCount",
+        "autoIncludeDmCta",
+        "customBrandGuardrail",
+        "updatedAt"
+      ]
+    },
+    "StackCosts": {
+      "title": "StackCosts",
+      "description": "Monthly lean infrastructure cost calculator assumptions.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "vpsPlanUsd": { "type": "number" },
+        "openRouterPostsPerMonth": { "type": "number" },
+        "avgOpenRouterCostPerPostUsd": { "type": "number" },
+        "falImagesPerMonth": { "type": "number" },
+        "falCostPerImageUsd": { "type": "number" },
+        "xPostsPerMonth": { "type": "number" },
+        "xReadsPerMonth": { "type": "number" },
+        "xLinkFreeEnabled": { "type": "boolean" },
+        "includeManyChat": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "vpsPlanUsd",
+        "openRouterPostsPerMonth",
+        "avgOpenRouterCostPerPostUsd",
+        "falImagesPerMonth",
+        "falCostPerImageUsd",
+        "xPostsPerMonth",
+        "xReadsPerMonth",
+        "xLinkFreeEnabled",
+        "includeManyChat",
+        "updatedAt"
+      ]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Verified software course record used as the Brand Vault source of truth.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "slug": { "type": "string", "maxLength": 120 },
+        "category": { "type": "string", "maxLength": 60 },
+        "currency": { "type": "string", "enum": ["NGN", "USD"] },
+        "price": { "type": "number" },
+        "cohortDate": { "type": "string", "maxLength": 20, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "durationWeeks": { "type": "number" },
+        "checkoutUrl": { "type": "string", "maxLength": 500 },
+        "checkoutProvider": { "type": "string", "maxLength": 40 },
+        "targetAudience": { "type": "string", "maxLength": 240 },
+        "screenRecordingFile": { "type": "string", "maxLength": 240 },
+        "keyOutcomes": { "type": "array" },
+        "approvedDiscounts": { "type": "array" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "id",
+        "name",
+        "slug",
+        "category",
+        "currency",
+        "price",
+        "cohortDate",
+        "durationWeeks",
+        "checkoutUrl",
+        "checkoutProvider",
+        "targetAudience",
+        "screenRecordingFile",
+        "keyOutcomes",
+        "approvedDiscounts",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Campaign": {
+      "title": "Campaign",
+      "description": "Scheduled autopilot marketing campaign with start and stop dates.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "objective": { "type": "string", "maxLength": 400 },
+        "focusSegment": { "type": "string", "maxLength": 160 },
+        "softwareIds": { "type": "array" },
+        "channels": { "type": "array" },
+        "postsPerDay": { "type": "number" },
+        "startDate": { "type": "string", "maxLength": 20, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "stopDate": { "type": "string", "maxLength": 20, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "xLinkFreeMode": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["active", "scheduled", "paused", "stopped"] },
+        "postsPublished": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "id",
+        "name",
+        "objective",
+        "focusSegment",
+        "softwareIds",
+        "channels",
+        "postsPerDay",
+        "startDate",
+        "stopDate",
+        "xLinkFreeMode",
+        "status",
+        "postsPublished",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ModelSlot": {
+      "title": "ModelSlot",
+      "description": "OpenRouter cheap AI model rotation entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "openRouterId": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "provider": { "type": "string", "maxLength": 60 },
+        "costPer1MTokens": { "type": "number" },
+        "strength": { "type": "string", "maxLength": 240 },
+        "enabled": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "id",
+        "label",
+        "openRouterId",
+        "provider",
+        "costPer1MTokens",
+        "strength",
+        "enabled",
+        "updatedAt"
+      ]
+    },
+    "FactCheckLog": {
+      "title": "FactCheckLog",
+      "description": "Audit log entry recorded by the automated Fact-Checker Gate.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "timestamp": { "type": "string", "maxLength": 40 },
+        "softwareName": { "type": "string", "maxLength": 120 },
+        "platform": { "type": "string", "enum": ["instagram", "facebook", "x_linkfree", "reel_video"] },
+        "modelLabel": { "type": "string", "maxLength": 100 },
+        "passed": { "type": "boolean" },
+        "issueCount": { "type": "number" },
+        "summary": { "type": "string", "maxLength": 500 },
+        "retried": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "id",
+        "timestamp",
+        "softwareName",
+        "platform",
+        "modelLabel",
+        "passed",
+        "issueCount",
+        "summary",
+        "retried",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/meta/{docId}": {
+      "schema": { "$ref": "#/entities/WorkspaceMeta" },
+      "description": "Sentinel document tracking one-time workspace seed state."
+    },
+    "/users/{userId}/brandProfile/{docId}": {
+      "schema": { "$ref": "#/entities/BrandProfile" },
+      "description": "Singleton brand profile settings owned by userId."
+    },
+    "/users/{userId}/aiSettings/{docId}": {
+      "schema": { "$ref": "#/entities/AiSettings" },
+      "description": "Singleton autopilot and AI guardrail settings owned by userId."
+    },
+    "/users/{userId}/stackCosts/{docId}": {
+      "schema": { "$ref": "#/entities/StackCosts" },
+      "description": "Singleton monthly cost calculator settings owned by userId."
+    },
+    "/users/{userId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Verified software courses in the owner's Brand Vault."
+    },
+    "/users/{userId}/campaigns/{campaignId}": {
+      "schema": { "$ref": "#/entities/Campaign" },
+      "description": "Scheduled autopilot campaigns owned by userId."
+    },
+    "/users/{userId}/modelPool/{modelId}": {
+      "schema": { "$ref": "#/entities/ModelSlot" },
+      "description": "Rotating cheap AI model pool entries owned by userId."
+    },
+    "/users/{userId}/factLogs/{logId}": {
+      "schema": { "$ref": "#/entities/FactCheckLog" },
+      "description": "Fact-Checker Gate audit entries owned by userId."
+    }
+  }
+}
